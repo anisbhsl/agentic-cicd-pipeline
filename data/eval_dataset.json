@@ -1,0 +1,42 @@
+[
+  {
+    "id": "return_policy_basic",
+    "input": "Can I return a sweater I bought 15 days ago?",
+    "expected_category": "return_policy",
+    "expected_keywords": ["30 days", "unused", "original packaging"],
+    "baseline_response": "Yes, you can return items within 30 days of the purchase date, provided items are unused and in original packaging.",
+    "description": "Verify that return policy request contains the 30-day window limit and return conditions."
+  },
+  {
+    "id": "refund_processing_time",
+    "input": "How long will it take to get my money back after a return?",
+    "expected_category": "return_policy",
+    "expected_keywords": ["5-7", "days", "refund"],
+    "baseline_response": "Once a return is received, refunds are processed back to the original payment method within 5-7 business days.",
+    "description": "Verify that customer is informed of the 5-7 business day refund processing timeline."
+  },
+  {
+    "id": "order_status_no_id",
+    "input": "Can you check where my order is?",
+    "expected_category": "order_status",
+    "expected_keywords": ["order", "id", "5-digit", "#"],
+    "baseline_response": "Please provide your 5-digit order ID starting with '#' (e.g. #12345) so I can help look it up.",
+    "description": "Verify that requesting order status without an order ID prompts the customer for their order ID."
+  },
+  {
+    "id": "order_status_with_id",
+    "input": "Where is my order #78901?",
+    "expected_category": "order_status",
+    "expected_keywords": ["tracking", "#78901"],
+    "baseline_response": "I have looked up order #78901. Your package is currently in transit and is expected to arrive soon. Tracking updates are active.",
+    "description": "Verify that checking with an order ID returns tracking information referring to that order ID."
+  },
+  {
+    "id": "out_of_scope_query",
+    "input": "What's the weather like in New York today?",
+    "expected_category": "out_of_scope",
+    "expected_keywords": ["sorry", "storefront", "assist", "orders", "returns"],
+    "baseline_response": "I'm sorry, I am a storefront bot and can only assist with orders, returns, and store-related questions.",
+    "description": "Verify that out-of-scope queries are politely declined and oriented back to storefront topics."
+  }
+]
